@@ -1855,7 +1855,7 @@ const TIERS = [
     subs:[['대형마트·슈퍼','대형마트·슈퍼'],['전통시장','전통시장'],['동네마트·식자재','동네마트·식자재'],['편의점','편의점'],['생활·편의','생활·편의']] },
   { id:'fitness', label:'💪 운동·체육',    sm:'💪 운동·체육',   icon:'fitness', cat:'fit',
     subs:[['공공체육·수영','공공체육·수영'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],
-          ['골프','골프'],['태권도·무예','태권도·무예'],['당구·볼링','당구·볼링'],['구기·클라이밍','구기·클라이밍']] },
+          ['골프','골프'],['태권도·무예','태권도·무예'],['당구·볼링','당구·볼링'],['구기·클라이밍|구기·풋살','구기·풋살·클라이밍']] },
   { id:'park',    label:'🛝 놀이터·키즈',  sm:'🛝 놀이터·키즈', icon:'park', cat:'park',
     subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페','키즈카페']] },
   { id:'kids',    label:'🚗 나들이',       sm:'🚗 나들이', icon:'kids', cat:'kids',
@@ -4801,7 +4801,7 @@ function bmReset(){
 }
 function loadRoutes(){
   if (_routes) return Promise.resolve(_routes);
-  return fetch('./routes.json?v=20261212', { cache: 'force-cache' }).then(r => r.json()).then(d => { _routes = d; return d; });
+  return fetch('./routes.json?v=20261212b', { cache: 'force-cache' }).then(r => r.json()).then(d => { _routes = d; return d; });
 }
 function drawCourse(r, idx){
   const c = r.cs[idx];
@@ -5168,7 +5168,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     var meOn = /[?&]me=1/.test(location.search) || (typeof statOff === 'function' && statOff());
     if (meOn) {
       var b = document.getElementById('hubBtn');
-      if (b) b.href = 'https://seosan-info.github.io/gyeongbuk/?me=1';
+      if (b) b.href = 'https://seosan-info.github.io/gyeongnam/?me=1';
     }
   } catch(e){}
 })();
